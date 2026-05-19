@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>图片盲盒</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <div class="intro">
+          <p class="eyebrow">Photo Blind Box</p>
+          <h1 id="app-title">图片盲盒</h1>
+          <p class="summary">放入一张照片，生成三秒拆盒动画：画面先被马赛克封住，再从朦胧像素里快速揭晓。</p>
+        </div>
+
+        <div class="stage" data-state="empty">
+          <canvas id="preview" width="1080" height="1920" aria-label="图片盲盒动态预览画布"></canvas>
+          <label class="dropzone" for="file-input">
+            <span class="drop-title">放入图片</span>
+            <span class="drop-copy">JPG、PNG、WebP 均可，原图会完整适配，空白区域由照片模糊背景补齐。</span>
+          </label>
+          <input id="file-input" type="file" accept="image/*" />
+        </div>
+
+        <div class="controls" aria-label="盲盒制作控制">
+          <button id="play-button" class="button primary" type="button" disabled>打开盲盒</button>
+          <button id="export-button" class="button" type="button" disabled>导出盲盒包</button>
+          <button id="reset-button" class="button subtle" type="button" disabled>换一张图</button>
+        </div>
+
+        <div class="status" role="status" aria-live="polite">
+          <span id="status-text">等待放入图片</span>
+          <progress id="progress" value="0" max="100" hidden></progress>
+        </div>
+      </section>
+
+      <aside class="details" aria-label="导出说明">
+        <div>
+          <h2>盲盒内容</h2>
+          <p>导出包包含最终封面 JPEG、三秒拆盒视频和配对元数据。视频会优先使用浏览器支持的 MP4/H.264，无法支持时自动回退为 WebM。</p>
+        </div>
+        <div>
+          <h2>Live 图说明</h2>
+          <p>当前导出的是 Live Photo 制作包。iOS 相册原生 Live Photo 还需要写入 Apple 专用元数据，并通过 iOS App、快捷指令或服务端转码链路导入。</p>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
